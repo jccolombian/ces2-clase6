@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>vista3</title>
+  <style>
+    .resultado {
+        color: green;
+        font-size: 32px;
+    }
+    .error {
+        color: red;
+        font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div>
+  <span class="resultado" th:text="${resultado}"></span>
+</div>
+<h2>INGRESAR PERFIL</h2>
+<form action="/perfil/procesarPerfil" method="post">
+  <div th:object="${perfil}">
+    <input type="hidden" name="id" value="0" th:field="*{id}">
+  </div>
+
+  <input type="hidden" name="usuarioid" th:value="${usuarioid}">
+
+  <div th:object="${perfil}">
+    <label>Biografía:</label>
+    <textarea   name="bio" rows="5" cols="50"
+                placeholder="Entre su biografía ..." th:field="*{bio}"></textarea>
+    <span th:if="${#fields.hasErrors('bio')}"
+          th:errors="*{bio}" class="error"></span>
+  </div>
+  <br>
+  <div th:object="${perfil}">
+    <label>Imagén:</label>
+    <textarea   name="imagen" rows="5" cols="50"
+                placeholder="Entre el link de su imagen ..." th:field="*{imagen}"></textarea>
+    <span th:if="${#fields.hasErrors('imagen')}"
+          th:errors="*{imagen}" class="error"></span>
+  </div>
+  <br><br>
+  <span th:if="${botonIngresar}">
+        <button type="submit" name="accion" value="ingresar">Ingresar</button>
+    </span>
+
+  <span th:if="${editarYeliminar}">
+        <button type="submit" name="accion" value="editar">Editar</button>
+        <button type="submit" name="accion" value="eliminar">Eliminar</button>
+    </span>
+</form>
+
+<h2>VOLVER AL PANEL DE USUARIOS</h2>
+<form action="/peticion1" method="get">
+  <label>Volver: </label>
+  <button type="submit">Panel usuarios</button>
+</form>
+
+</body>
+</html>

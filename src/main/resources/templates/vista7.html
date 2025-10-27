@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+  <meta charset="UTF-8">
+  <title>vista7</title>
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .pagination .active {
+      background-color: #007bff; /* Example color */
+      color: white;
+      border-color: #007bff;
+    }
+    .operacion {
+        color: green;
+        font-size: 32px;
+    }
+    .error {
+        color: red;
+        font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+<h1>ASIGNAR UN ROLE</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>NOMBRE</th>
+    <th>ASIGNAR ROLE</th>
+    <th>ELIMINAR ROLE</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="role : ${roles}">
+    <td th:text="${role.id}"></td>
+    <td th:text="${role.nombre}"></td>
+    <td>
+      <form method="post" action="/role/agregarRole">
+        <input type="hidden" name="idUsuario" th:value="${idUsuario}" />
+        <input type="hidden" name="idRole" th:value="${role.getId}" />
+        <input value="Asignar" type="submit" placeholder="Asignar Role" /> <br/>
+      </form>
+    </td>
+    <td>
+      <form method="post" action="/role/eliminarRole">
+        <input type="hidden" name="idUsuario" th:value="${idUsuario}" />
+        <input type="hidden" name="idRole" th:value="${role.getId}" />
+        <input value="Eliminar" type="submit" placeholder="Eliminar Role" /> <br/>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+<div class="pagination">
+        <span th:if="${currentPage > 1}">
+            <a th:href="@{/role/asignarRole(page=${currentPage - 1}, pageSize=${pageSize}, usuarioid=${usuarioid})}">Anterior</a>
+        </span>
+  <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+            <a th:href="@{/role/asignarRole(page=${i}, pageSize=${pageSize}, usuarioid=${usuarioid})}" th:text="${i}" th:classappend="${i == currentPage} ? 'active'"></a>
+        </span>
+  <span th:if="${currentPage < totalPages}">
+            <a th:href="@{/role/asignarRole(page=${currentPage + 1}, pageSize=${pageSize}, usuarioid=${usuarioid})}">Siguiente</a>
+        </span>
+</div>
+<div>
+  <span class="operacion" th:text="${resultado}"></span>
+</div>
+<h2>Roles del Usuario <span th:text="${nombreUsuario}"></span></h2>
+<div class="operacion" th:if="${rolesUsuario == null or rolesUsuario.isEmpty()}">
+  Este usuario con id <span th:text="${idUsuario}"></span> no tiene roles</div>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>NOMBRE</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="role : ${rolesUsuario}">
+    <td th:text="${role.id}"></td>
+    <td th:text="${role.nombre}"></td>
+  </tr>
+  </tbody>
+</table>
+<h2>VOLVER AL PANEL DE USUARIOS</h2>
+<form action="/peticion1" method="get">
+  <label>Volver: </label>
+  <button type="submit">Panel usuarios</button>
+</form>
+</body>
+</html>

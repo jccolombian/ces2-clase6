@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>vista4</title>
+  <style>
+    .resultado {
+        color: green;
+        font-size: 32px;
+    }
+    .error {
+        color: red;
+        font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+<div>
+  <span class="resultado" th:text="${resultado}"></span>
+</div>
+<h1>PANEL DE COMENTARIOS</h1>
+<form action="/comentario/procesarComentario" method="post">
+
+  <input type="hidden" name="usuarioId" th:value="${usuarioId}" />
+
+  <div th:object="${comentario}">
+    <input type="hidden" name="id" value="0" th:field="*{id}">
+  </div>
+
+  <div th:object="${comentario}">
+    <label>Título:</label>
+    <textarea   name="titulo" rows="3" cols="50"
+                placeholder="Entre el título ..." th:field="*{titulo}"></textarea>
+    <span th:if="${#fields.hasErrors('titulo')}"
+          th:errors="*{titulo}" class="error"></span>
+  </div>
+  <br>
+  <div th:object="${comentario}">
+    <label>Contenido:</label>
+    <textarea   name="contenido" rows="3" cols="50"
+                placeholder="Entre el contenido ..." th:field="*{contenido}"></textarea>
+    <span th:if="${#fields.hasErrors('contenido')}"
+          th:errors="*{contenido}" class="error"></span>
+  </div>
+  <br>
+
+  <div th:object="${comentario}">
+    <label>Fecha:</label>
+    <input type="date" name="fecha" th:value="*{#temporals.format(fecha, 'yyyy-MM-dd')}">
+    <span th:if="${#fields.hasErrors('fecha')}"
+          th:errors="*{fecha}" class="error"></span>
+  </div>
+  <br><br>
+  <span th:if="${botonIngresar}">
+            <button type="submit" name="accion" value="ingresar">Ingresar</button>
+        </span>
+
+  <span th:if="${editarYeliminar}">
+            <button type="submit" name="accion" value="editar">Editar</button>
+            <button type="submit" name="accion" value="eliminar">Eliminar</button>
+        </span>
+</form>
+
+<h2>BUSCAR COMENTARIO</h2>
+<form action="/comentario/buscarComentario" method="get">
+  <label>Comentario Id:</label>
+  <input type="hidden" name="usuarioId" th:value="${usuarioId}" />
+  <input type="number" name="id" min="1" required>
+  <button type="submit">Buscar</button>
+</form>
+
+<h2>VER COMENTARIOS</h2>
+<form action="/comentario/verComentarios" method="get">
+  <label>Ver:</label>
+  <input type="hidden" name="usuarioId" th:value="${usuarioId}" />
+  <button type="submit">Comentarios</button>
+</form>
+
+<h2>VOLVER AL PANEL DE USUARIOS</h2>
+<form action="/peticion1" method="get">
+  <label>Volver: </label>
+  <button type="submit">Panel usuarios</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>vista5</title>
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .pagination .active {
+      background-color: #007bff; /* Example color */
+      color: white;
+      border-color: #007bff;
+    }
+    .resultado {
+        color: green;
+        font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+<h1>LISTADO DE COMENTARIOS DEL  USUARIO</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>TITULO</th>
+    <th>CONTENIDO</th>
+    <th>USUARIO ID</th>
+    <th>FECHA</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="comentario : ${comentarios}">
+    <td th:text="${comentario.id}"></td>
+    <td th:text="${comentario.titulo}"></td>
+    <td th:text="${comentario.contenido}"></td>
+    <td th:text="${comentario.usuario.id}"></td>
+    <td th:text="${comentario.fecha}"></td>
+  </tr>
+  </tbody>
+
+</table>
+<div class="pagination">
+        <span th:if="${currentPage > 1}">
+            <a th:href="@{/comentario/verComentarios(page=${currentPage - 1}, pageSize=${pageSize}, usuarioId=${usuarioId})}">Anterior</a>
+        </span>
+  <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+            <a th:href="@{/comentario/verComentarios(page=${i}, pageSize=${pageSize}, usuarioId=${usuarioId})}" th:text="${i}" th:classappend="${i == currentPage} ? 'active'"></a>
+        </span>
+  <span th:if="${currentPage < totalPages}">
+            <a th:href="@{/comentario/verComentarios(page=${currentPage + 1}, pageSize=${pageSize}, usuarioId=${usuarioId})}">Siguiente</a>
+        </span>
+</div>
+
+<div th:if="${comentarios == null or comentarios.isEmpty()}" class="resultado">
+  No hay comentarios registrados para el usuario: <span th:text="${usuarioId}"></span>
+</div>
+
+<h2>VOLVER AL PANEL DE COMENTARIOS</h2>
+<form action="/comentario/ingresar" method="get">
+  <label>Volver: </label>
+  <input type="hidden" name="id" th:value="${usuarioId}" />
+  <button type="submit">Panel Comentarios</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>vista6</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+        }
+        .pagination .active {
+          background-color: #007bff; /* Example color */
+          color: white;
+          border-color: #007bff;
+        }
+        .operacion {
+            color: green;
+            font-size: 32px;
+        }
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>MENU DE ROLES</h1>
+
+<h2>BUSCAR ROLE</h2>
+<form action="/role/buscarRole" method="post">
+    <label>Id:</label>
+    <input type="number" name="id" min="1" required>
+    <button type="submit">Buscar</button>
+</form>
+
+<h2>FORMULARIO ROLE</h2>
+<form method="post" action="/role/procesarRole" >
+
+    <div th:object="${role}">
+        <input type="hidden" name="id" value="0" th:field="*{id}">
+    </div>
+
+    <div th:object="${role}">
+        <label>Nombre:</label>
+        <input type="text"  name="nombre" th:field="*{nombre}" >
+        <span th:if="${#fields.hasErrors('nombre')}"
+              th:errors="*{nombre}" class="error"></span>
+    </div>
+    <br><br>
+    <span th:if="${botonIngresar}">
+            <button type="submit" name="accion" value="ingresar">Ingresar</button>
+        </span>
+
+    <span th:if="${editarYeliminar}">
+            <button type="submit" name="accion" value="editar">Editar</button>
+            <button type="submit" name="accion" value="eliminar">Eliminar</button>
+        </span>
+
+</form><br>
+
+<div>
+    <span class="operacion" th:text="${resultado}"></span>
+</div>
+
+<h1>LISTADO DE ROLES</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+    </tr>
+    </thead>
+    <div th:if="${roles == null or roles.isEmpty()}" class="operacion">
+        No hay roles registrados
+    </div>
+    <tbody>
+    <tr th:each="role : ${roles}">
+        <td th:text="${role.id}"></td>
+        <td th:text="${role.nombre}"></td>
+    </tr>
+    </tbody>
+</table>
+<div class="pagination">
+        <span th:if="${currentPage > 1}">
+            <a th:href="@{/role/peticion1(page=${currentPage - 1}, pageSize=${pageSize})}">Anterior</a>
+        </span>
+    <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+            <a th:href="@{/role/peticion1(page=${i}, pageSize=${pageSize})}" th:text="${i}" th:classappend="${i == currentPage} ? 'active'"></a>
+        </span>
+    <span th:if="${currentPage < totalPages}">
+            <a th:href="@{/role/peticion1(page=${currentPage + 1}, pageSize=${pageSize})}">Siguiente</a>
+        </span>
+</div>
+<h2>VOLVER AL PANEL DE USUARIOS</h2>
+<form action="/peticion1" method="get">
+    <label>Volver: </label>
+    <button type="submit">Panel usuarios</button>
+</form>
+
+
+
+</body>
+</html>

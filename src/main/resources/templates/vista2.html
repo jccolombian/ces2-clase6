@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>vista2</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+        }
+        .pagination .active {
+          background-color: #007bff; /* Example color */
+          color: white;
+          border-color: #007bff;
+        }
+        .operacion {
+            color: green;
+            font-size: 32px;
+        }
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+<h1>LISTADO DE USUARIOS</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+        <th>EMAIL</th>
+        <th>GENERO</th>
+        <th>CIUDAD</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users.content}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.nombre}"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.genero}"></td>
+        <td th:text="${user.ciudad}"></td>
+    </tr>
+    </tbody>
+</table>
+<div class="pagination">
+        <span th:if="${currentPage > 1}">
+            <a th:href="@{/users(page=${currentPage - 1}, pageSize=${pageSize})}">Anterior</a>
+        </span>
+    <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+            <a th:href="@{/users(page=${i}, pageSize=${pageSize})}" th:text="${i}" th:classappend="${i == currentPage} ? 'active'"></a>
+        </span>
+    <span th:if="${currentPage < totalPages}">
+            <a th:href="@{/users(page=${currentPage + 1}, pageSize=${pageSize})}">Siguiente</a>
+        </span>
+</div>
+<div th:if="${users == null or users.isEmpty()}" class="operacion">
+    No hay usuarios registrados
+</div>
+<h2>VOLVER AL PANEL DE USUARIOS</h2>
+<form action="/peticion1" method="get">
+    <label>Volver: </label>
+    <button type="submit">Panel usuarios</button>
+</form>
+</body>
+</html>
